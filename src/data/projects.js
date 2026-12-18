@@ -15,8 +15,8 @@ export const projects = [
       'Marketplace publicado que conecta clientes con trabajadores de oficios del hogar en Santa Marta. Búsqueda en lenguaje natural con TF-IDF, PostGIS y corrección ortográfica: las búsquedas sin resultados bajaron del 18 % al 0 % y el NDCG@5 pasó de 0,48 a 0,76. «Cuéntame qué pasa», un asistente con un modelo de lenguaje (gpt-oss en Groq), convierte la descripción del problema en una búsqueda: en el conjunto de prueba acertó el 100 % de los oficios y el 96 % de las urgencias, y subió el NDCG@5 de los trabajadores que ve el cliente de 0,57 a 0,80. Un filtro quita los datos personales y las instrucciones escondidas antes de llamar al modelo: ninguno de los 21 ataques de prueba consiguió lo que pedía. Además, chat en tiempo real con WebSockets, pago en garantía, un panel de calidad de la IA para administradores y un servidor MCP.',
     description_en:
       'Live marketplace connecting clients with home service workers in Santa Marta, Colombia. Natural-language search with TF-IDF, PostGIS and spelling correction: searches with no results dropped from 18% to 0% and NDCG@5 rose from 0.48 to 0.76. "Cuéntame qué pasa", an LLM assistant (gpt-oss on Groq), turns a description of the problem into a search: on the test set it got 100% of the trades and 96% of the urgencies right, and raised the NDCG@5 of the workers the client sees from 0.57 to 0.80. A filter strips personal data and hidden instructions before the model is called: none of the 21 test attacks got what it asked for. Also real-time WebSocket chat, escrow payments, an AI quality panel for admins and an MCP server.',
-    // Capturas del 2026-12-18, con master (frontend 8b01100, backend 7c1aa60) en local, los datos de seed_demo
-    // y el modelo en modo simulado (respuestas grabadas, sin red).
+    // Capturas del 2026-12-18, con master (frontend 8b01100, backend 7c1aa60; el perfil, con backend 76e9091)
+    // en local, los datos de seed_demo y el modelo en modo simulado (respuestas grabadas, sin red).
     images: [
       {
         src: '/Projects/FindMyWorker/Inicio',
@@ -37,6 +37,11 @@ export const projects = [
         src: '/Projects/FindMyWorker/DashboardCliente',
         alt: 'Panel del cliente: «¿Qué necesitas arreglar, Ana?», el botón para describir el problema, filtros y tarjetas de tres trabajadores verificados con su tarifa por hora',
         alt_en: 'Client dashboard with the button to describe the problem, filters by trade and cards for three verified workers with their hourly rate',
+      },
+      {
+        src: '/Projects/FindMyWorker/PerfilTrabajador',
+        alt: 'Perfil público de un plomero con su calificación, la tarifa por hora, los botones para contratar o enviar mensaje y las fotos de sus trabajos',
+        alt_en: 'Public profile of a plumber with his rating, hourly rate, buttons to hire or send a message, and photos of his work',
       },
       {
         src: '/Projects/FindMyWorker/Chat',
