@@ -7,14 +7,16 @@ export const projects = [
   {
     title: 'FindMyWorker: Marketplace de Servicios',
     title_en: 'FindMyWorker: Services Marketplace',
-    // Cifras de FindMyWorkerBackend/docs (master aa64807):
+    // Cifras de FindMyWorkerBackend/docs (master 7c1aa60):
     // búsqueda, RECOMMENDATION_ARCHITECTURE.md §4.4, medida el 2026-12-07 (híbrido, top_n=10);
-    // asistente, PROBLEM_INTAKE.md, prompt v2 con gpt-oss-20b, medido el 2026-12-11.
+    // asistente, PROBLEM_INTAKE.md: prompt v3 con gpt-oss-20b, test (26), medido el 2026-12-15;
+    // de punta a punta (tfidf, 59 descripciones) y ataques del filtro, medidos el 2026-12-14 y el 2026-12-16.
     description:
-      'Marketplace publicado que conecta clientes con trabajadores de oficios del hogar en Santa Marta. Búsqueda en lenguaje natural con TF-IDF, PostGIS y corrección de faltas de ortografía: en la evaluación, las búsquedas sin resultados bajaron del 18 % al 0 % y el NDCG@5 pasó de 0,48 a 0,76 en 40 consultas de prueba. Un asistente con un modelo de lenguaje (gpt-oss en Groq) convierte la descripción del problema en una solicitud, quita los datos personales antes de enviarla y acertó el oficio en las 23 descripciones de prueba. Además, chat en tiempo real con WebSockets, pago en garantía y un servidor MCP para que un asistente de IA busque trabajadores y pida servicios.',
+      'Marketplace publicado que conecta clientes con trabajadores de oficios del hogar en Santa Marta. Búsqueda en lenguaje natural con TF-IDF, PostGIS y corrección ortográfica: las búsquedas sin resultados bajaron del 18 % al 0 % y el NDCG@5 pasó de 0,48 a 0,76. «Cuéntame qué pasa», un asistente con un modelo de lenguaje (gpt-oss en Groq), convierte la descripción del problema en una búsqueda: en el conjunto de prueba acertó el 100 % de los oficios y el 96 % de las urgencias, y subió el NDCG@5 de los trabajadores que ve el cliente de 0,57 a 0,80. Un filtro quita los datos personales y las instrucciones escondidas antes de llamar al modelo: ninguno de los 21 ataques de prueba consiguió lo que pedía. Además, chat en tiempo real con WebSockets, pago en garantía, un panel de calidad de la IA para administradores y un servidor MCP.',
     description_en:
-      'Live marketplace connecting clients with home service workers in Santa Marta, Colombia. Natural-language search with TF-IDF, PostGIS and spelling correction: in the evaluation, searches with no results dropped from 18% to 0% and NDCG@5 rose from 0.48 to 0.76 on 40 held-out queries. An LLM assistant (gpt-oss on Groq) turns a description of the problem into a service request, strips personal data before sending it, and got the trade right on all 23 test descriptions. Also real-time WebSocket chat, escrow payments and an MCP server that lets an AI assistant search workers and request services.',
-    // Capturas del 2026-12-18, con master (frontend fe656f8, backend aa64807) en local y los datos de seed_demo.
+      'Live marketplace connecting clients with home service workers in Santa Marta, Colombia. Natural-language search with TF-IDF, PostGIS and spelling correction: searches with no results dropped from 18% to 0% and NDCG@5 rose from 0.48 to 0.76. "Cuéntame qué pasa", an LLM assistant (gpt-oss on Groq), turns a description of the problem into a search: on the test set it got 100% of the trades and 96% of the urgencies right, and raised the NDCG@5 of the workers the client sees from 0.57 to 0.80. A filter strips personal data and hidden instructions before the model is called: none of the 21 test attacks got what it asked for. Also real-time WebSocket chat, escrow payments, an AI quality panel for admins and an MCP server.',
+    // Capturas del 2026-12-18, con master (frontend 8b01100, backend 7c1aa60) en local, los datos de seed_demo
+    // y el modelo en modo simulado (respuestas grabadas, sin red).
     images: [
       {
         src: '/Projects/FindMyWorker/Inicio',
@@ -23,23 +25,18 @@ export const projects = [
       },
       {
         src: '/Projects/FindMyWorker/CuentameQuePasa',
-        alt: 'Asistente «Cuéntame qué pasa»: el cliente escribe «Se me tapó el lavaplatos y el agua no baja» y el modelo responde oficio plomero, urgencia pronto y un resumen para el trabajador',
+        alt: 'Asistente «Cuéntame qué pasa»: el cliente escribe «Se me tapó el lavaplatos y el agua no baja» y el modelo responde oficio plomero, urgencia pronto y un resumen para el trabajador; al lado, la búsqueda por palabras',
         alt_en: '«Cuéntame qué pasa» assistant: the client writes that the sink is clogged and the model answers trade plumber, urgency soon and a summary for the worker',
       },
       {
         src: '/Projects/FindMyWorker/Recomendacion',
-        alt: 'Resultado de la búsqueda: un plomero con 74 % de coincidencia, la explicación de por qué se recomienda y las palabras que coinciden',
-        alt_en: 'Search result: a plumber with a 74% match, the explanation of why he is recommended and the matching words',
+        alt: 'Resultado de la búsqueda armada por el asistente: un plomero con 74 % de coincidencia y las palabras que coinciden',
+        alt_en: 'Result of the search built by the assistant: a plumber with a 74% match and the matching words',
       },
       {
         src: '/Projects/FindMyWorker/DashboardCliente',
-        alt: 'Panel del cliente con el botón para describir el problema, filtros por oficio y tarjetas de tres trabajadores verificados con su tarifa por hora',
+        alt: 'Panel del cliente: «¿Qué necesitas arreglar, Ana?», el botón para describir el problema, filtros y tarjetas de tres trabajadores verificados con su tarifa por hora',
         alt_en: 'Client dashboard with the button to describe the problem, filters by trade and cards for three verified workers with their hourly rate',
-      },
-      {
-        src: '/Projects/FindMyWorker/PerfilTrabajador',
-        alt: 'Perfil público de un plomero con su calificación, la tarifa por hora, los botones para contratar o enviar mensaje y sus reseñas',
-        alt_en: 'Public profile of a plumber with his rating, hourly rate, buttons to hire or send a message, and his reviews',
       },
       {
         src: '/Projects/FindMyWorker/Chat',
@@ -53,8 +50,13 @@ export const projects = [
       },
       {
         src: '/Projects/FindMyWorker/MetricasAdmin',
-        alt: 'Panel de métricas del administrador con usuarios, órdenes, la comisión de la plataforma y gráficas por rol y por oficio',
-        alt_en: 'Admin metrics panel with users, orders, the platform fee, and charts by role and by trade',
+        alt: 'Panel de métricas del administrador con usuarios, órdenes, la comisión de la plataforma y barras por tipo de usuario y por oficio',
+        alt_en: 'Admin metrics panel with users, orders, the platform fee, and bars by user type and by trade',
+      },
+      {
+        src: '/Projects/FindMyWorker/CalidadIA',
+        alt: 'Panel «Calidad de la IA» para administradores: quién contestó cada interpretación (el modelo, la caché, las reglas o el filtro), la latencia y los datos personales y frases quitados antes de llamar al modelo',
+        alt_en: '"Calidad de la IA" (AI quality) admin panel: who answered each interpretation (the model, the cache, the rules or the filter), latency, and the personal data and sentences removed before calling the model',
       },
     ],
     tags: ['Python', 'Django', 'PostGIS', 'Redis', 'WebSockets', 'scikit-learn', 'LLM (Groq)', 'MCP', 'React'],
