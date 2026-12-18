@@ -7,18 +7,57 @@ export const projects = [
   {
     title: 'FindMyWorker: Marketplace de Servicios',
     title_en: 'FindMyWorker: Services Marketplace',
+    // Cifras de FindMyWorkerBackend/docs (master aa64807):
+    // búsqueda, RECOMMENDATION_ARCHITECTURE.md §4.4, medida el 2026-12-07 (híbrido, top_n=10);
+    // asistente, PROBLEM_INTAKE.md, prompt v2 con gpt-oss-20b, medido el 2026-12-11.
     description:
-      'Marketplace de producción que conecta clientes con trabajadores de oficios del hogar. Motor de recomendación semántico propio (TF-IDF, similitud coseno y PostGIS), chat WebSocket en tiempo real y sistema de escrow de pagos. MRR 0,75 · CTR 42 % · búsqueda en menos de 50 ms · cobertura de pruebas superior al 85 %.',
+      'Marketplace publicado que conecta clientes con trabajadores de oficios del hogar en Santa Marta. Búsqueda en lenguaje natural con TF-IDF, PostGIS y corrección de faltas de ortografía: en la evaluación, las búsquedas sin resultados bajaron del 18 % al 0 % y el NDCG@5 pasó de 0,48 a 0,76 en 40 consultas de prueba. Un asistente con un modelo de lenguaje (gpt-oss en Groq) convierte la descripción del problema en una solicitud, quita los datos personales antes de enviarla y acertó el oficio en las 23 descripciones de prueba. Además, chat en tiempo real con WebSockets, pago en garantía y un servidor MCP para que un asistente de IA busque trabajadores y pida servicios.',
     description_en:
-      'Production marketplace connecting clients with home service workers. Custom semantic recommendation engine (TF-IDF + cosine similarity + PostGIS), real-time WebSocket chat, and payment escrow system. MRR 0.75 · 42% CTR · sub-50 ms search · test coverage >85%.',
+      'Live marketplace connecting clients with home service workers in Santa Marta, Colombia. Natural-language search with TF-IDF, PostGIS and spelling correction: in the evaluation, searches with no results dropped from 18% to 0% and NDCG@5 rose from 0.48 to 0.76 on 40 held-out queries. An LLM assistant (gpt-oss on Groq) turns a description of the problem into a service request, strips personal data before sending it, and got the trade right on all 23 test descriptions. Also real-time WebSocket chat, escrow payments and an MCP server that lets an AI assistant search workers and request services.',
+    // Capturas del 2026-12-18, con master (frontend fe656f8, backend aa64807) en local y los datos de seed_demo.
     images: [
       {
-        src: '/Projects/FindMyWorker/Logo',
-        alt: 'Logotipo de FindMyWorker: una lupa sobre la silueta de ladrillos de un trabajador con casco, y el nombre findmyworker debajo',
-        alt_en: 'FindMyWorker logo: a magnifying glass over the brick silhouette of a worker in a hard hat, with the name findmyworker below',
+        src: '/Projects/FindMyWorker/Inicio',
+        alt: 'Página de inicio de FindMyWorker: «Gente de oficio en Santa Marta, con tarifa y reseñas a la vista», con los botones para buscar trabajador u ofrecer un oficio',
+        alt_en: 'FindMyWorker home page: "Gente de oficio en Santa Marta, con tarifa y reseñas a la vista" (tradespeople in Santa Marta, with rates and reviews in plain sight), with buttons to find a worker or offer a trade',
+      },
+      {
+        src: '/Projects/FindMyWorker/CuentameQuePasa',
+        alt: 'Asistente «Cuéntame qué pasa»: el cliente escribe «Se me tapó el lavaplatos y el agua no baja» y el modelo responde oficio plomero, urgencia pronto y un resumen para el trabajador',
+        alt_en: '«Cuéntame qué pasa» assistant: the client writes that the sink is clogged and the model answers trade plumber, urgency soon and a summary for the worker',
+      },
+      {
+        src: '/Projects/FindMyWorker/Recomendacion',
+        alt: 'Resultado de la búsqueda: un plomero con 74 % de coincidencia, la explicación de por qué se recomienda y las palabras que coinciden',
+        alt_en: 'Search result: a plumber with a 74% match, the explanation of why he is recommended and the matching words',
+      },
+      {
+        src: '/Projects/FindMyWorker/DashboardCliente',
+        alt: 'Panel del cliente con el botón para describir el problema, filtros por oficio y tarjetas de tres trabajadores verificados con su tarifa por hora',
+        alt_en: 'Client dashboard with the button to describe the problem, filters by trade and cards for three verified workers with their hourly rate',
+      },
+      {
+        src: '/Projects/FindMyWorker/PerfilTrabajador',
+        alt: 'Perfil público de un plomero con su calificación, la tarifa por hora, los botones para contratar o enviar mensaje y sus reseñas',
+        alt_en: 'Public profile of a plumber with his rating, hourly rate, buttons to hire or send a message, and his reviews',
+      },
+      {
+        src: '/Projects/FindMyWorker/Chat',
+        alt: 'Detalle de una orden en curso con el chat en tiempo real abierto: el cliente pregunta cuándo puede venir la electricista y ella propone una hora',
+        alt_en: 'Detail of an order in progress with the real-time chat open: the client asks when the electrician can come and she proposes a time',
+      },
+      {
+        src: '/Projects/FindMyWorker/DashboardTrabajador',
+        alt: 'Panel del trabajador con sus ganancias, los trabajos activos, la calificación y sus órdenes filtradas por estado',
+        alt_en: 'Worker dashboard with earnings, active jobs, rating and orders filtered by status',
+      },
+      {
+        src: '/Projects/FindMyWorker/MetricasAdmin',
+        alt: 'Panel de métricas del administrador con usuarios, órdenes, la comisión de la plataforma y gráficas por rol y por oficio',
+        alt_en: 'Admin metrics panel with users, orders, the platform fee, and charts by role and by trade',
       },
     ],
-    tags: ['Python', 'Django', 'React', 'WebSocket', 'PostGIS', 'AWS S3', 'TF-IDF', 'Redis'],
+    tags: ['Python', 'Django', 'PostGIS', 'Redis', 'WebSockets', 'scikit-learn', 'LLM (Groq)', 'MCP', 'React'],
     github: 'https://github.com/anuarthr/FindMyWorkerBackend',
     githubFrontend: 'https://github.com/anuarthr/FindMyWorkerFrontend',
     demo: 'https://find-my-worker-frontend.vercel.app',
