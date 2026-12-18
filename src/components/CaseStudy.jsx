@@ -100,7 +100,7 @@ export default function CaseStudy() {
   const c = caseStudy[lang]
 
   return (
-    <Section id="caso-quejate" index="02" title={t[lang].caseStudy.title}>
+    <Section id="caso" index="02" title={t[lang].caseStudy.title}>
       <p className="label">{c.kicker}</p>
       <h3 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{c.title}</h3>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{c.lead}</p>

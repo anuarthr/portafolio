@@ -39,7 +39,7 @@ export default function Hero() {
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
-            <a href="#caso-quejate" className="btn btn-solid">
+            <a href="#caso" className="btn btn-solid">
               {tr.readCase}
               <FiArrowDown aria-hidden="true" />
             </a>

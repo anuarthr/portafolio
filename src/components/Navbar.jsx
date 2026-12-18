@@ -26,7 +26,7 @@ export default function Navbar() {
 
   const links = [
     { label: tr.about, href: '#sobre-mi' },
-    { label: tr.caseStudy, href: '#caso-quejate' },
+    { label: tr.caseStudy, href: '#caso' },
     { label: tr.experience, href: '#experiencia' },
     { label: tr.projects, href: '#proyectos' },
     { label: tr.skills, href: '#skills' },

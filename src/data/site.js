@@ -16,7 +16,7 @@ export const site = {
     intro:
       'Construyo backends y aplicaciones web y móviles en producción, con foco en APIs seguras y pruebas automatizadas.',
     about:
-      'Soy Ingeniero de Sistemas de la Universidad del Magdalena y desarrollador full-stack con experiencia en producción. En Quéjate, una plataforma colombiana para radicar PQRSD ante entidades públicas, migré el backend a NestJS y publiqué la app Android en Google Play. Trabajo con TypeScript, Node.js, React, Python y SQL, con foco en APIs seguras y pruebas automatizadas.',
+      'Soy Ingeniero de Sistemas de la Universidad del Magdalena y desarrollador full-stack con experiencia en producción. En mi último trabajo, en una plataforma colombiana para radicar PQRSD ante entidades públicas, migré el backend a NestJS y publiqué la app Android en Google Play. Trabajo con TypeScript, Node.js, React, Python y SQL, con foco en APIs seguras y pruebas automatizadas.',
     education: {
       degree: 'Ingeniería de Sistemas',
       school: 'Universidad del Magdalena',
@@ -32,7 +32,7 @@ export const site = {
     intro:
       'I build backends and web and mobile apps in production, focused on secure APIs and automated testing.',
     about:
-      'I am a Systems Engineer from Universidad del Magdalena and a full-stack developer with production experience. At Quéjate, a Colombian civic-tech platform for filing complaints with public entities, I migrated the backend to NestJS and shipped the Android app on Google Play. I work with TypeScript, Node.js, React, Python and SQL, focused on secure APIs and automated testing.',
+      'I am a Systems Engineer from Universidad del Magdalena and a full-stack developer with production experience. In my last role, at a Colombian civic-tech platform for filing complaints with public entities, I migrated the backend to NestJS and shipped the Android app on Google Play. I work with TypeScript, Node.js, React, Python and SQL, focused on secure APIs and automated testing.',
     education: {
       degree: 'B.Sc. Systems Engineering',
       school: 'Universidad del Magdalena',

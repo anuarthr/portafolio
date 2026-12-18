@@ -14,7 +14,7 @@ export const t = {
     },
     hero: {
       badge: 'Disponible para nuevas oportunidades',
-      readCase: 'Leer el caso Quéjate',
+      readCase: 'Ver el caso de estudio',
       downloadCV: 'Descargar CV',
       photoAlt: 'Foto de perfil de Anuarth Rincón',
       stats: {
@@ -80,7 +80,7 @@ export const t = {
     },
     hero: {
       badge: 'Open to new opportunities',
-      readCase: 'Read the Quéjate case study',
+      readCase: 'Read the case study',
       downloadCV: 'Download CV',
       photoAlt: 'Profile photo of Anuarth Rincón',
       stats: {
