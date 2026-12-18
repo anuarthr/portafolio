@@ -1,18 +1,14 @@
-import { FiArrowDown, FiLayers, FiGitMerge, FiCheckCircle, FiCpu } from 'react-icons/fi'
-import Reveal from './Reveal'
-import SectionTitle from './SectionTitle'
+import { FiArrowDown } from 'react-icons/fi'
+import Section from './Section'
 import { caseStudy } from '../data/caseStudy'
 import { useLang } from '../context/LangContext'
-
-const blockIcons = [FiLayers, FiGitMerge, FiCheckCircle]
+import { t } from '../i18n/translations'
 
 function Node({ children, accent = false, className = '' }) {
   return (
     <div
-      className={`flex items-center justify-center rounded-xl border px-2 py-2.5 text-center text-xs font-medium leading-snug sm:text-sm lg:px-3 lg:py-3 ${
-        accent
-          ? 'border-accent/60 bg-accent/15 text-white shadow-lg shadow-accent/10'
-          : 'border-white/10 bg-white/[0.04] text-slate-200'
+      className={`flex items-center justify-center border px-2 py-2.5 text-center text-xs leading-snug sm:text-sm lg:px-3 lg:py-3 ${
+        accent ? 'border-accent bg-paper font-medium text-accent' : 'border-rule bg-paper text-ink'
       } ${className}`}
     >
       {children}
@@ -24,9 +20,9 @@ function Node({ children, accent = false, className = '' }) {
 function Down({ label }) {
   return (
     <div className="flex flex-col items-center gap-1 py-2">
-      <FiArrowDown className="text-lg text-slate-500" />
+      <FiArrowDown className="text-base text-faint" />
       {label && (
-        <span className="rounded-full border border-accent/40 bg-white/[0.04] px-2 py-0.5 text-center text-[10px] font-medium leading-tight text-accent-light sm:text-[11px]">
+        <span className="text-center font-mono text-[10px] leading-tight text-accent sm:text-[11px]">
           {label}
         </span>
       )}
@@ -45,15 +41,13 @@ function Arrows({ cols, cells, tall = false }) {
 }
 
 function Note({ children }) {
-  return <p className="mt-2 text-center text-xs text-slate-500">{children}</p>
+  return <p className="mt-2 text-center text-xs text-muted">{children}</p>
 }
 
 function Column({ heading, children }) {
   return (
     <div>
-      <p className="mb-4 text-center text-xs font-semibold uppercase tracking-widest text-slate-500">
-        {heading}
-      </p>
+      <p className="label mb-4 text-center">{heading}</p>
       {children}
     </div>
   )
@@ -61,7 +55,7 @@ function Column({ heading, children }) {
 
 function Diagram({ d }) {
   return (
-    <figure className="glass rounded-2xl p-6 sm:p-8">
+    <figure className="border border-rule bg-panel p-5 sm:p-8">
       {/* El esquema es visual; su equivalente en texto está en el figcaption. */}
       <div aria-hidden="true" className="grid gap-10 md:grid-cols-2 md:gap-12">
         <Column heading={d.before}>
@@ -93,7 +87,7 @@ function Diagram({ d }) {
           <Node>{d.database}</Node>
         </Column>
       </div>
-      <figcaption className="mt-6 text-center text-xs text-slate-500">
+      <figcaption className="mt-6 text-center text-xs text-muted">
         {d.caption}
         <span className="sr-only"> {d.description}</span>
       </figcaption>
@@ -106,54 +100,38 @@ export default function CaseStudy() {
   const c = caseStudy[lang]
 
   return (
-    <section id="caso-quejate" className="section-pad">
-      <SectionTitle kicker={c.kicker} title={c.title} />
+    <Section id="caso-quejate" index="02" title={t[lang].caseStudy.title}>
+      <p className="label">{c.kicker}</p>
+      <h3 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{c.title}</h3>
+      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{c.lead}</p>
 
-      <Reveal>
-        <p className="mx-auto -mt-6 mb-12 max-w-2xl text-center leading-relaxed text-slate-400">
-          {c.lead}
-        </p>
-      </Reveal>
+      <dl className="mt-12 grid grid-cols-2 gap-y-8 border-t border-rule pt-8 md:grid-cols-4">
+        {c.stats.map((s) => (
+          <div key={s.label} className="flex flex-col gap-1 pr-4">
+            <dt className="order-2 text-sm text-muted">{s.label}</dt>
+            <dd className="order-1 font-mono text-3xl font-medium tracking-tight sm:text-4xl">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        {c.stats.map((s, i) => (
-          <Reveal key={s.label} delay={i * 0.08}>
-            <div className="glass h-full rounded-2xl p-5 sm:p-6">
-              <div className="font-display text-3xl font-bold text-white sm:text-4xl">{s.value}</div>
-              <div className="mt-1 text-sm text-slate-400">{s.label}</div>
-            </div>
-          </Reveal>
+      <div className="mt-12">
+        <Diagram d={c.diagram} />
+      </div>
+
+      <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+        {c.blocks.map((b, i) => (
+          <div key={b.title} className="border-t border-ink pt-4">
+            <p className="label">{String(i + 1).padStart(2, '0')}</p>
+            <h4 className="mt-2 text-lg font-semibold">{b.title}</h4>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{b.text}</p>
+          </div>
         ))}
       </div>
 
-      <Reveal className="mt-8">
-        <Diagram d={c.diagram} />
-      </Reveal>
-
-      <div className="mt-8 grid gap-4 md:grid-cols-3">
-        {c.blocks.map((b, i) => {
-          const Icon = blockIcons[i]
-          return (
-            <Reveal key={b.title} delay={i * 0.1}>
-              <div className="glass h-full rounded-2xl p-6">
-                <Icon aria-hidden="true" className="mb-4 text-2xl text-accent-light" />
-                <h3 className="text-lg font-semibold">{b.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">{b.text}</p>
-              </div>
-            </Reveal>
-          )
-        })}
-      </div>
-
-      <Reveal className="mt-8">
-        <div className="glass rounded-2xl bg-gradient-to-br from-accent/20 to-transparent p-6 sm:p-8">
-          <div className="flex items-center gap-3">
-            <FiCpu aria-hidden="true" className="text-2xl text-accent-light" />
-            <h3 className="text-lg font-semibold">{c.ai.title}</h3>
-          </div>
-          <p className="mt-3 leading-relaxed text-slate-300">{c.ai.text}</p>
-        </div>
-      </Reveal>
-    </section>
+      <aside className="mt-12 border-l-2 border-accent pl-6">
+        <h4 className="text-lg font-semibold">{c.ai.title}</h4>
+        <p className="mt-2 max-w-3xl leading-relaxed text-muted">{c.ai.text}</p>
+      </aside>
+    </Section>
   )
 }

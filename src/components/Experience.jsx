@@ -1,11 +1,9 @@
-import { FiMapPin, FiCalendar } from 'react-icons/fi'
-import Reveal from './Reveal'
-import SectionTitle from './SectionTitle'
+import Section from './Section'
 import { experiences } from '../data/experience'
 import { useLang } from '../context/LangContext'
 import { t } from '../i18n/translations'
 
-function ExperienceCard({ exp, index }) {
+function ExperienceItem({ exp }) {
   const { lang } = useLang()
   const en = lang === 'en'
   const role = en ? exp.role_en : exp.role
@@ -16,78 +14,45 @@ function ExperienceCard({ exp, index }) {
   const name = exp.app ?? exp.company
 
   return (
-    <Reveal delay={index * 0.1}>
-      <article className="relative flex gap-6">
-        <div className="flex flex-col items-center">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-accent bg-base font-display text-sm font-bold text-accent-light">
-            {name.charAt(0)}
-          </div>
-          <div className="mt-2 w-px flex-1 bg-white/10" />
-        </div>
+    <article className="grid gap-4 border-t border-rule pt-6 first:border-t-0 first:pt-0 sm:grid-cols-[13rem_1fr] sm:gap-8">
+      <div className="font-mono text-sm text-muted">
+        <p className="whitespace-nowrap">{period}</p>
+        <p className="mt-1">{location}</p>
+      </div>
 
-        <div className="glass mb-8 flex-1 rounded-2xl p-6">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <h3 className="text-lg font-bold text-white">{role}</h3>
-              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span className="text-sm font-medium text-slate-300">{name}</span>
-                {exp.app && (
-                  <>
-                    <span className="text-slate-500">·</span>
-                    <span className="text-sm text-slate-400">{exp.company}</span>
-                  </>
-                )}
-              </div>
-            </div>
+      <div>
+        <h3 className="text-xl font-semibold tracking-tight">{role}</h3>
+        <p className="mt-1 text-muted">
+          <span className="font-medium text-ink">{name}</span>
+          {exp.app && <> · {exp.company}</>}
+        </p>
+        <p className="mt-4 leading-relaxed text-muted">{summary}</p>
 
-            <div className="flex flex-col items-end gap-1 text-xs text-slate-500">
-              <span className="flex items-center gap-1">
-                <FiCalendar className="text-[11px]" />
-                {period}
-              </span>
-              <span className="flex items-center gap-1">
-                <FiMapPin className="text-[11px]" />
-                {location}
-              </span>
-            </div>
-          </div>
+        <ul className="mt-6 space-y-3">
+          {highlights.map((h, i) => (
+            <li key={i} className="grid grid-cols-[1.25rem_1fr] leading-relaxed">
+              <span aria-hidden="true" className="mt-[0.7em] h-px w-2.5 bg-accent" />
+              {h}
+            </li>
+          ))}
+        </ul>
 
-          <p className="mt-4 text-sm leading-relaxed text-slate-400">{summary}</p>
-
-          <ul className="mt-4 space-y-2">
-            {highlights.map((h, i) => (
-              <li key={i} className="flex gap-2 text-sm leading-relaxed text-slate-300">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-light" />
-                {h}
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-5 flex flex-wrap gap-2">
-            {exp.tags.map((tag) => (
-              <span key={tag} className="chip">
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-      </article>
-    </Reveal>
+        <p className="mt-6 font-mono text-xs leading-relaxed text-muted">{exp.tags.join(' · ')}</p>
+      </div>
+    </article>
   )
 }
 
 export default function Experience() {
   const { lang } = useLang()
-  const tr = t[lang].experience
 
   return (
-    <section id="experiencia" className="section-pad">
-      <SectionTitle kicker={tr.kicker} title={tr.title} />
-      <div className="mx-auto max-w-3xl">
-        {experiences.map((exp, i) => (
-          <ExperienceCard key={exp.company + exp.role} exp={exp} index={i} />
+    <Section id="experiencia" index="03" title={t[lang].experience.title}>
+      <div className="space-y-12">
+        {experiences.map((exp) => (
+          <ExperienceItem key={exp.company + exp.role} exp={exp} />
         ))}
       </div>
-    </section>
+    </Section>
   )
 }

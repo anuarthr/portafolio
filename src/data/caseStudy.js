@@ -4,7 +4,7 @@
 export const caseStudy = {
   es: {
     kicker: 'Backend en producción',
-    title: 'Caso destacado: Quéjate',
+    title: 'Quéjate',
     lead: 'Cómo migré el backend de una plataforma ciudadana en producción sin romper la app móvil publicada en Google Play.',
     stats: [
       { value: '43', label: 'endpoints que usa la app, sin cambios' },
@@ -51,7 +51,7 @@ export const caseStudy = {
 
   en: {
     kicker: 'Production backend',
-    title: 'Case study: Quéjate',
+    title: 'Quéjate',
     lead: 'How I migrated the backend of a live civic-tech platform without breaking the mobile app published on Google Play.',
     stats: [
       { value: '43', label: 'endpoints used by the app, unchanged' },

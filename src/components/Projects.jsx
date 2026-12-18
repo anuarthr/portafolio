@@ -1,8 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { createPortal } from 'react-dom'
-import { FiGithub, FiExternalLink, FiCode, FiChevronLeft, FiChevronRight, FiX, FiMaximize2 } from 'react-icons/fi'
-import Reveal from './Reveal'
-import SectionTitle from './SectionTitle'
+import { FiArrowUpRight, FiChevronLeft, FiChevronRight, FiX } from 'react-icons/fi'
+import Section from './Section'
 import { projects } from '../data/projects'
 import { useLang } from '../context/LangContext'
 import { t } from '../i18n/translations'
@@ -11,6 +10,9 @@ import { t } from '../i18n/translations'
 const small = (src) => `${src}-640.webp`
 const large = (src) => `${src}-1280.webp`
 const altOf = (img, lang) => (lang === 'en' ? img.alt_en : img.alt)
+
+const ctrl =
+  'flex items-center justify-center bg-ink/80 text-paper transition-colors hover:bg-accent'
 
 function Lightbox({ images, startIdx, onClose, tr, lang }) {
   const [idx, setIdx] = useState(startIdx)
@@ -34,19 +36,18 @@ function Lightbox({ images, startIdx, onClose, tr, lang }) {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/95 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label={altOf(images[idx], lang)}
+      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/90"
       onClick={onClose}
     >
-      <button
-        onClick={onClose}
-        className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/25"
-        aria-label={tr.close}
-      >
+      <button onClick={onClose} className={`${ctrl} absolute right-4 top-4 h-10 w-10`} aria-label={tr.close} autoFocus>
         <FiX size={20} />
       </button>
 
       {images.length > 1 && (
-        <span className="absolute left-1/2 top-4 -translate-x-1/2 rounded-full bg-black/60 px-3 py-1 text-sm text-white/70">
+        <span className="absolute left-4 top-6 font-mono text-sm text-white/70">
           {idx + 1} / {images.length}
         </span>
       )}
@@ -55,7 +56,7 @@ function Lightbox({ images, startIdx, onClose, tr, lang }) {
         src={large(images[idx].src)}
         alt={altOf(images[idx], lang)}
         decoding="async"
-        className="max-h-[90vh] max-w-[90vw] rounded-xl object-contain shadow-2xl"
+        className="max-h-[88vh] max-w-[92vw] object-contain"
         onClick={(e) => e.stopPropagation()}
       />
 
@@ -63,32 +64,22 @@ function Lightbox({ images, startIdx, onClose, tr, lang }) {
         <>
           <button
             onClick={(e) => { e.stopPropagation(); prev() }}
-            className="absolute left-4 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/25"
+            className={`${ctrl} absolute left-4 top-1/2 h-11 w-11 -translate-y-1/2`}
             aria-label={tr.prev}
           >
             <FiChevronLeft size={22} />
           </button>
           <button
             onClick={(e) => { e.stopPropagation(); next() }}
-            className="absolute right-4 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/25"
+            className={`${ctrl} absolute right-4 top-1/2 h-11 w-11 -translate-y-1/2`}
             aria-label={tr.next}
           >
             <FiChevronRight size={22} />
           </button>
-          <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-1.5">
-            {images.map((_, i) => (
-              <button
-                key={i}
-                onClick={(e) => { e.stopPropagation(); setIdx(i) }}
-                className={`h-2 rounded-full transition-all ${i === idx ? 'w-6 bg-white' : 'w-2 bg-white/35'}`}
-                aria-label={`${tr.shot} ${i + 1}`}
-              />
-            ))}
-          </div>
         </>
       )}
     </div>,
-    document.body
+    document.body,
   )
 }
 
@@ -98,132 +89,114 @@ function ProjectImage({ project, tr }) {
   const [idx, setIdx] = useState(0)
   const [lightbox, setLightbox] = useState(null)
 
-  const prev = (e) => { e.stopPropagation(); setIdx((i) => (i - 1 + images.length) % images.length) }
-  const next = (e) => { e.stopPropagation(); setIdx((i) => (i + 1) % images.length) }
-  const openLightbox = () => setLightbox(idx)
+  if (!images.length) return null
 
-  if (!images.length) {
-    return (
-      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-accent/15 via-surface to-base">
-        <span className="font-display text-lg font-semibold text-slate-500">{project.title}</span>
-      </div>
-    )
-  }
-
+  const prev = () => setIdx((i) => (i - 1 + images.length) % images.length)
+  const next = () => setIdx((i) => (i + 1) % images.length)
   const img = images[idx]
 
   return (
-    <>
-      <div className="group/img relative h-full w-full">
+    <figure>
+      <button
+        type="button"
+        onClick={() => setLightbox(idx)}
+        aria-label={tr.enlargeLabel}
+        className="block aspect-video w-full cursor-zoom-in overflow-hidden border border-rule bg-panel"
+      >
         <img
           src={small(img.src)}
           srcSet={`${small(img.src)} 640w, ${large(img.src)} 1280w`}
-          sizes="(min-width: 768px) 540px, calc(100vw - 48px)"
+          sizes="(min-width: 1024px) 520px, (min-width: 768px) 60vw, calc(100vw - 48px)"
           alt={altOf(img, lang)}
           loading="lazy"
           decoding="async"
-          className="h-full w-full cursor-zoom-in object-cover transition-transform duration-500 group-hover:scale-105"
-          onClick={openLightbox}
+          className="h-full w-full object-cover object-top"
         />
-        <button
-          onClick={openLightbox}
-          className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 text-xs text-white/80 opacity-0 transition-opacity group-hover/img:opacity-100 hover:bg-black/80"
-          aria-label={tr.enlargeLabel}
-        >
-          <FiMaximize2 size={11} /> {tr.enlarge}
-        </button>
-        {images.length > 1 && (
-          <>
-            <button onClick={prev} className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-1.5 text-white opacity-0 transition-opacity group-hover/img:opacity-100 hover:bg-black/80" aria-label={tr.prev}>
+      </button>
+
+      {images.length > 1 && (
+        <figcaption className="mt-2 flex items-center justify-between font-mono text-xs text-muted">
+          <span>
+            {tr.shot} {idx + 1} / {images.length}
+          </span>
+          <span className="flex gap-1">
+            <button type="button" onClick={prev} aria-label={tr.prev} className="p-1.5 hover:text-accent">
               <FiChevronLeft size={16} />
             </button>
-            <button onClick={next} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-1.5 text-white opacity-0 transition-opacity group-hover/img:opacity-100 hover:bg-black/80" aria-label={tr.next}>
+            <button type="button" onClick={next} aria-label={tr.next} className="p-1.5 hover:text-accent">
               <FiChevronRight size={16} />
             </button>
-            <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1">
-              {images.map((_, i) => (
-                <button key={i} onClick={(e) => { e.stopPropagation(); setIdx(i) }} className={`h-1.5 rounded-full transition-all ${i === idx ? 'w-4 bg-white' : 'w-1.5 bg-white/40'}`} aria-label={`${tr.shot} ${i + 1}`} />
-              ))}
-            </div>
-            <span className="absolute right-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-xs text-white/80">
-              {idx + 1}/{images.length}
-            </span>
-          </>
-        )}
-      </div>
+          </span>
+        </figcaption>
+      )}
 
       {lightbox !== null && (
         <Lightbox images={images} startIdx={lightbox} onClose={() => setLightbox(null)} tr={tr} lang={lang} />
       )}
-    </>
+    </figure>
   )
 }
 
-function FeaturedCard({ project, index, tr }) {
+function ExtLink({ href, children }) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer" className="link inline-flex items-center gap-1 text-sm font-medium">
+      {children}
+      <FiArrowUpRight aria-hidden="true" />
+    </a>
+  )
+}
+
+function ProjectLinks({ project, tr }) {
+  return (
+    <div className="flex flex-wrap gap-x-6 gap-y-2">
+      {project.demo && <ExtLink href={project.demo}>{tr.viewDemo}</ExtLink>}
+      {project.github && (
+        <ExtLink href={project.github}>{project.githubFrontend ? tr.backend : tr.viewCode}</ExtLink>
+      )}
+      {project.githubFrontend && <ExtLink href={project.githubFrontend}>{tr.frontend}</ExtLink>}
+    </div>
+  )
+}
+
+function FeaturedProject({ project, index, tr }) {
   const { lang } = useLang()
   const title = lang === 'en' ? project.title_en : project.title
   const description = lang === 'en' ? project.description_en : project.description
 
   return (
-    <Reveal delay={(index % 2) * 0.1}>
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-2xl hover:shadow-accent/10">
-        <div className="relative aspect-video w-full overflow-hidden bg-surface">
-          <ProjectImage project={project} tr={tr} />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-card to-transparent opacity-60" />
+    <article className="grid gap-6 border-t border-rule pt-8 first:border-t-0 first:pt-0 lg:grid-cols-12 lg:gap-8">
+      <div className="lg:col-span-7">
+        <ProjectImage project={project} tr={tr} />
+      </div>
+      <div className="lg:col-span-5">
+        <p className="label">{String(index + 1).padStart(2, '0')}</p>
+        <h3 className="mt-2 text-xl font-semibold tracking-tight">{title}</h3>
+        <p className="mt-3 text-sm leading-relaxed text-muted">{description}</p>
+        <p className="mt-4 font-mono text-xs leading-relaxed text-muted">{project.tags.join(' · ')}</p>
+        <div className="mt-5">
+          <ProjectLinks project={project} tr={tr} />
         </div>
-        <div className="flex flex-1 flex-col p-6">
-          <h3 className="text-xl font-bold text-white">{title}</h3>
-          <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">{description}</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <span key={tag} className="chip">{tag}</span>
-            ))}
-          </div>
-          <div className="mt-6 flex flex-wrap gap-3">
-            {project.github && (
-              <a href={project.github} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2 text-sm font-medium text-slate-200 transition-all hover:border-accent-light hover:bg-white/5">
-                <FiGithub /> {project.githubFrontend ? tr.backend : tr.viewCode}
-              </a>
-            )}
-            {project.githubFrontend && (
-              <a href={project.githubFrontend} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2 text-sm font-medium text-slate-200 transition-all hover:border-accent-light hover:bg-white/5">
-                <FiCode /> {tr.frontend}
-              </a>
-            )}
-            {project.demo && (
-              <a href={project.demo} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-accent-light">
-                <FiExternalLink /> {tr.viewDemo}
-              </a>
-            )}
-          </div>
-        </div>
-      </article>
-    </Reveal>
+      </div>
+    </article>
   )
 }
 
-function AcademicCard({ project, tr }) {
+function SmallProject({ project, tr }) {
   const { lang } = useLang()
   const title = lang === 'en' ? project.title_en : project.title
   const description = lang === 'en' ? project.description_en : project.description
 
   return (
-    <Reveal>
-      <article className="glass flex h-full flex-col rounded-xl p-5 transition-all hover:-translate-y-1 hover:border-accent/30">
-        <h4 className="font-semibold text-white">{title}</h4>
-        <p className="mt-2 flex-1 text-xs leading-relaxed text-slate-400">{description}</p>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {project.tags.map((tag) => (
-            <span key={tag} className="chip text-[10px]">{tag}</span>
-          ))}
+    <li className="border-t border-rule py-6">
+      <h4 className="font-semibold">{title}</h4>
+      <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>
+      <p className="mt-3 font-mono text-xs leading-relaxed text-muted">{project.tags.join(' · ')}</p>
+      {project.github && (
+        <div className="mt-3">
+          <ProjectLinks project={project} tr={tr} />
         </div>
-        {project.github && (
-          <a href={project.github} target="_blank" rel="noreferrer" className="mt-4 flex items-center gap-1.5 text-xs font-medium text-accent-light transition-colors hover:text-white">
-            <FiGithub size={13} /> {tr.viewCode}
-          </a>
-        )}
-      </article>
-    </Reveal>
+      )}
+    </li>
   )
 }
 
@@ -231,29 +204,26 @@ export default function Projects() {
   const { lang } = useLang()
   const tr = t[lang].projects
   const featured = projects.filter((p) => p.featured)
-  const academic = projects.filter((p) => !p.featured)
+  const other = projects.filter((p) => !p.featured)
 
   return (
-    <section id="proyectos" className="section-pad">
-      <SectionTitle kicker={tr.kicker} title={tr.title} />
-      <div className="grid gap-6 md:grid-cols-2">
+    <Section id="proyectos" index="04" title={tr.title}>
+      <div className="space-y-12">
         {featured.map((p, i) => (
-          <FeaturedCard key={p.title} project={p} index={i} tr={tr} />
+          <FeaturedProject key={p.title} project={p} index={i} tr={tr} />
         ))}
       </div>
 
-      {academic.length > 0 && (
-        <div className="mt-16">
-          <h3 className="mb-6 text-center font-display text-xl font-semibold text-slate-300">
-            {tr.academicTitle}
-          </h3>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {academic.map((p) => (
-              <AcademicCard key={p.title} project={p} tr={tr} />
+      {other.length > 0 && (
+        <div className="mt-20">
+          <h3 className="label mb-2">{tr.academicTitle}</h3>
+          <ul className="grid gap-x-10 sm:grid-cols-2">
+            {other.map((p) => (
+              <SmallProject key={p.title} project={p} tr={tr} />
             ))}
-          </div>
+          </ul>
         </div>
       )}
-    </section>
+    </Section>
   )
 }
