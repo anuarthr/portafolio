@@ -3,56 +3,78 @@
 @tailwind utilities;
 
 @layer base {
+  /* Papel cálido y tinta casi negra; un solo color de acento. Valores en RGB para Tailwind. */
+  :root {
+    --paper: 245 242 235;
+    --panel: 235 230 220;
+    --ink: 26 25 22;
+    --muted: 87 83 74;
+    --faint: 112 106 95;
+    --rule: 214 207 193;
+    --accent: 178 62 26;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: 21 20 18;
+      --panel: 31 30 27;
+      --ink: 236 231 220;
+      --muted: 170 164 152;
+      --faint: 142 136 124;
+      --rule: 50 48 43;
+      --accent: 236 128 86;
+      color-scheme: dark;
+    }
+  }
+
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
-    @apply bg-base text-slate-300 font-sans antialiased;
-  }
-
-  h1, h2, h3 {
-    @apply font-display text-white;
+    @apply bg-paper font-sans text-ink antialiased;
   }
 
   ::selection {
-    @apply bg-accent/30 text-white;
+    @apply bg-accent text-paper;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-accent;
   }
 }
 
 @layer components {
-  /* Sin backdrop-blur: innecesario en fondo oscuro y es el principal causante de jank */
-  .glass {
-    @apply bg-white/[0.06] border border-white/10;
+  .wrap {
+    @apply mx-auto max-w-6xl px-6;
   }
 
-  /* Solo el navbar necesita blur (elemento pequeño y fijo) */
-  .glass-nav {
-    @apply bg-black/60 backdrop-blur-md border-b border-white/10;
+  /* Etiqueta pequeña en monoespaciada: números de sección, fechas, metadatos. */
+  .label {
+    @apply font-mono text-xs uppercase tracking-[0.08em] text-faint;
   }
 
-  .section-pad {
-    @apply max-w-6xl mx-auto px-6 py-24;
+  .link {
+    @apply underline decoration-rule decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
   }
 
-  .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10
-      bg-white/[0.04] px-3 py-1 text-xs font-medium text-slate-300;
+  .btn {
+    @apply inline-flex items-center gap-2 border border-ink px-5 py-2.5 text-sm font-medium transition-colors hover:bg-ink hover:text-paper;
   }
-}
 
-/* Scrollbar sutil */
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #0a0a0f;
-}
-::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 8px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #2563eb;
+  .btn-solid {
+    @apply bg-ink text-paper hover:border-accent hover:bg-accent;
+  }
+
+  .field {
+    @apply w-full border-0 border-b border-rule bg-transparent px-0 py-2.5 text-base text-ink outline-none transition-colors placeholder:text-faint focus:border-ink disabled:opacity-50;
+  }
 }

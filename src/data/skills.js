@@ -1,11 +1,13 @@
 // Habilidades por categoría, alineadas con «Habilidades técnicas» de las hojas de vida
-// de noviembre de 2026. Cada habilidad es un texto o, si cambia según el idioma, { es, en }.
+// de diciembre de 2026: solo lo que se usa en la experiencia o en los proyectos destacados.
+// «IA y ML» suma lo que usa FindMyWorker (backend master 76e9091).
+// Cada habilidad es un texto o, si cambia según el idioma, { es, en }.
 
 export const skillCategories = [
   {
     es: 'Lenguajes',
     en: 'Languages',
-    skills: ['TypeScript', 'JavaScript', 'Python', 'Java', 'Kotlin', 'SQL'],
+    skills: ['TypeScript', 'JavaScript', 'Python', 'Java', 'SQL'],
   },
   {
     es: 'Backend',
@@ -13,74 +15,52 @@ export const skillCategories = [
     skills: [
       'Node.js',
       'NestJS',
-      'Next.js',
       'Django',
       'Django REST Framework',
       'Spring Boot',
       'Prisma',
       'REST',
-      'OpenAPI/Swagger',
+      'OpenAPI',
       'JWT',
       'OAuth 2.0',
-      'Auth.js',
       'WebSockets',
     ],
   },
   {
     es: 'Frontend y móvil',
     en: 'Frontend & Mobile',
-    skills: [
-      'React',
-      'Next.js (App Router)',
-      'Tailwind CSS',
-      'TanStack Query',
-      'Zustand',
-      'React Native',
-      'Expo',
-      'EAS Build',
-      'FCM',
-      'Android',
-    ],
+    skills: ['React', 'Next.js', 'Tailwind CSS', 'TanStack Query', 'React Native', 'Expo'],
   },
   {
     es: 'Bases de datos',
     en: 'Databases',
-    skills: ['PostgreSQL', 'PostGIS', 'MySQL', 'SQL Server', 'Redis', 'DynamoDB'],
+    skills: ['PostgreSQL', 'PostGIS', 'Redis'],
   },
   {
-    es: 'Datos y ML',
-    en: 'Data & ML',
+    es: 'IA y ML',
+    en: 'AI & ML',
     skills: [
-      'pandas',
-      'NumPy',
-      'scikit-learn',
-      'NLTK',
-      'TF-IDF',
-      { es: 'Similitud coseno', en: 'Cosine similarity' },
+      'LLM (Groq, gpt-oss)',
+      'MCP',
+      { es: 'Salida estructurada (JSON Schema)', en: 'Structured output (JSON Schema)' },
+      { es: 'Evaluación de LLM', en: 'LLM evaluation' },
+      { es: 'Defensa contra inyección de instrucciones', en: 'Prompt-injection guardrails' },
       { es: 'Sistemas de recomendación', en: 'Recommender systems' },
+      'TF-IDF',
+      'scikit-learn',
+      'pandas',
     ],
   },
   {
     es: 'Nube y DevOps',
     en: 'Cloud & DevOps',
-    skills: [
-      'AWS (S3, Lambda, IAM)',
-      'Docker',
-      'GitHub Actions',
-      'CI/CD',
-      'Render',
-      'Vercel',
-      'Neon',
-      'Git',
-      'Azure DevOps',
-    ],
+    skills: ['Docker', 'GitHub Actions', 'CI/CD', 'AWS (S3, IAM)', 'Git'],
   },
   {
     es: 'Pruebas',
     en: 'Testing',
     skills: [
       'Jest',
-      'Supertest',
       { es: 'Pruebas unitarias y end-to-end', en: 'Unit and end-to-end testing' },
       { es: 'Cobertura de código', en: 'Code coverage' },
     ],
@@ -88,11 +68,6 @@ export const skillCategories = [
   {
     es: 'Seguridad',
     en: 'Security',
-    skills: [
-      'OWASP API Top 10',
-      { es: 'Auditoría de seguridad', en: 'Security review' },
-      'Kali Linux',
-      'Burp Suite',
-    ],
+    skills: ['OWASP API Top 10', { es: 'Auditoría de seguridad', en: 'Security review' }, 'Burp Suite'],
   },
 ]

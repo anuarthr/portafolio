@@ -1,18 +1,11 @@
 import { useState } from 'react'
-import { FiGithub, FiLinkedin, FiMail, FiSend, FiLoader } from 'react-icons/fi'
-import Reveal from './Reveal'
-import SectionTitle from './SectionTitle'
+import { FiArrowUpRight, FiArrowRight, FiLoader } from 'react-icons/fi'
+import Section from './Section'
 import { site } from '../data/site'
 import { useLang } from '../context/LangContext'
 import { t } from '../i18n/translations'
 
 const FORMSPREE_URL = 'https://formspree.io/f/mbdedlnr'
-
-const socials = [
-  { icon: FiGithub, href: site.github, label: 'GitHub', color: 'hover:text-white' },
-  { icon: FiLinkedin, href: site.linkedin, label: 'LinkedIn', color: 'hover:text-[#0a66c2]' },
-  { icon: FiMail, href: `mailto:${site.email}`, label: 'Email', color: 'hover:text-accent-light' },
-]
 
 export default function Contact() {
   const { lang } = useLang()
@@ -21,6 +14,7 @@ export default function Contact() {
   const [status, setStatus] = useState('idle') // idle | loading | sent | error
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
+  const locked = status === 'loading' || status === 'sent'
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -42,97 +36,106 @@ export default function Contact() {
     }
   }
 
+  const links = [
+    { href: site.linkedin, label: 'LinkedIn' },
+    { href: site.github, label: 'GitHub' },
+  ]
+
   return (
-    <section id="contacto" className="section-pad">
-      <SectionTitle kicker={tr.kicker} title={tr.title} />
-
-      <div className="mx-auto max-w-2xl">
-        <Reveal>
-          <form onSubmit={handleSubmit} className="glass space-y-5 rounded-2xl p-8">
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-slate-300">{tr.name}</label>
-                <input
-                  name="name"
-                  required
-                  value={form.name}
-                  onChange={handleChange}
-                  disabled={status === 'loading' || status === 'sent'}
-                  className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-accent-light disabled:opacity-50"
-                  placeholder={tr.namePh}
-                />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-slate-300">{tr.email}</label>
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  value={form.email}
-                  onChange={handleChange}
-                  disabled={status === 'loading' || status === 'sent'}
-                  className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-accent-light disabled:opacity-50"
-                  placeholder={tr.emailPh}
-                />
-              </div>
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-slate-300">{tr.message}</label>
-              <textarea
-                name="message"
-                required
-                rows={5}
-                value={form.message}
-                onChange={handleChange}
-                disabled={status === 'loading' || status === 'sent'}
-                className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-accent-light disabled:opacity-50"
-                placeholder={tr.messagePh}
-              />
-            </div>
-
-            {status === 'error' && (
-              <p className="text-center text-sm text-red-400">{tr.error}</p>
-            )}
-
-            <button
-              type="submit"
-              disabled={status === 'loading' || status === 'sent'}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-accent/25 transition-all hover:bg-accent-light hover:shadow-accent/40 disabled:cursor-not-allowed disabled:opacity-70"
-            >
-              {status === 'loading' ? (
-                <>
-                  <FiLoader className="animate-spin" />
-                  {tr.sending}
-                </>
-              ) : status === 'sent' ? (
-                tr.sent
-              ) : (
-                <>
-                  <FiSend />
-                  {tr.send}
-                </>
-              )}
-            </button>
-          </form>
-        </Reveal>
-
-        <Reveal delay={0.15}>
-          <div className="mt-8 flex items-center justify-center gap-6">
-            {socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={s.label}
-                className={`text-2xl text-slate-400 transition-all hover:-translate-y-1 ${s.color}`}
-              >
-                <s.icon />
-              </a>
+    <Section id="contacto" index="06" title={tr.title}>
+      <div className="grid gap-14 lg:grid-cols-2 lg:gap-12">
+        <div>
+          <h3 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{tr.heading}</h3>
+          <p className="mt-4 text-muted">{tr.text}</p>
+          <a
+            href={`mailto:${site.email}`}
+            className="link mt-8 inline-block break-all text-lg font-medium sm:text-xl"
+          >
+            {site.email}
+          </a>
+          <ul className="mt-6 flex gap-6">
+            {links.map((l) => (
+              <li key={l.label}>
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="link inline-flex items-center gap-1 text-sm font-medium"
+                >
+                  {l.label}
+                  <FiArrowUpRight aria-hidden="true" />
+                </a>
+              </li>
             ))}
+          </ul>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-7">
+          <div className="grid gap-7 sm:grid-cols-2">
+            <label className="block">
+              <span className="label">{tr.name}</span>
+              <input
+                name="name"
+                required
+                autoComplete="name"
+                value={form.name}
+                onChange={handleChange}
+                disabled={locked}
+                className="field"
+                placeholder={tr.namePh}
+              />
+            </label>
+            <label className="block">
+              <span className="label">{tr.email}</span>
+              <input
+                type="email"
+                name="email"
+                required
+                autoComplete="email"
+                value={form.email}
+                onChange={handleChange}
+                disabled={locked}
+                className="field"
+                placeholder={tr.emailPh}
+              />
+            </label>
           </div>
-        </Reveal>
+          <label className="block">
+            <span className="label">{tr.message}</span>
+            <textarea
+              name="message"
+              required
+              rows={5}
+              value={form.message}
+              onChange={handleChange}
+              disabled={locked}
+              className="field resize-none"
+              placeholder={tr.messagePh}
+            />
+          </label>
+
+          <div aria-live="polite">
+            {status === 'error' && <p className="mb-4 text-sm text-accent">{tr.error}</p>}
+            {status === 'sent' ? (
+              <p className="text-sm font-medium">{tr.sent}</p>
+            ) : (
+              <button type="submit" disabled={locked} className="btn btn-solid disabled:cursor-not-allowed disabled:opacity-70">
+                {status === 'loading' ? (
+                  <>
+                    <FiLoader aria-hidden="true" className="animate-spin" />
+                    {tr.sending}
+                  </>
+                ) : (
+                  <>
+                    {tr.send}
+                    <FiArrowRight aria-hidden="true" />
+                  </>
+                )}
+              </button>
+            )}
+          </div>
+        </form>
       </div>
-    </section>
+    </Section>
   )
 }

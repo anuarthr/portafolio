@@ -1,11 +1,12 @@
-// Caso destacado: Quéjate. Cifras y hechos tomados de las hojas de vida de noviembre de 2026.
+// Caso destacado: la migración del backend en Quéjate. Cifras y hechos tomados de las hojas de vida.
+// El título y la entradilla hablan del trabajo; el nombre de la empresa va en la experiencia.
 // Sin código, rutas, enlaces a repositorios, tipos de fallo ni nombres de servidores.
 
 export const caseStudy = {
   es: {
     kicker: 'Backend en producción',
-    title: 'Caso destacado: Quéjate',
-    lead: 'Cómo migré el backend de una plataforma ciudadana en producción sin romper la app móvil publicada en Google Play.',
+    title: 'Migración a NestJS sin romper la app móvil',
+    lead: 'Pasé a un solo servicio NestJS el backend de una plataforma ciudadana en producción, sin cambiar ninguno de los 43 endpoints que usa su app Android publicada en Google Play.',
     stats: [
       { value: '43', label: 'endpoints que usa la app, sin cambios' },
       { value: '3861', label: 'pruebas automatizadas' },
@@ -51,8 +52,8 @@ export const caseStudy = {
 
   en: {
     kicker: 'Production backend',
-    title: 'Case study: Quéjate',
-    lead: 'How I migrated the backend of a live civic-tech platform without breaking the mobile app published on Google Play.',
+    title: 'Migrating to NestJS without breaking the mobile app',
+    lead: 'I moved the backend of a live civic-tech platform to a single NestJS service without changing any of the 43 endpoints its published Android app relies on.',
     stats: [
       { value: '43', label: 'endpoints used by the app, unchanged' },
       { value: '3,861', label: 'automated tests' },
