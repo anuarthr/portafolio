@@ -1,5 +1,6 @@
 // Habilidades por categoría, alineadas con «Habilidades técnicas» de las hojas de vida
-// de noviembre de 2026. Cada habilidad es un texto o, si cambia según el idioma, { es, en }.
+// de diciembre de 2026; «IA y ML» suma lo que usa FindMyWorker (backend master 76e9091).
+// Cada habilidad es un texto o, si cambia según el idioma, { es, en }.
 
 export const skillCategories = [
   {
@@ -48,16 +49,20 @@ export const skillCategories = [
     skills: ['PostgreSQL', 'PostGIS', 'MySQL', 'SQL Server', 'Redis', 'DynamoDB'],
   },
   {
-    es: 'Datos y ML',
-    en: 'Data & ML',
+    es: 'IA y ML',
+    en: 'AI & ML',
     skills: [
-      'pandas',
-      'NumPy',
+      'LLM (Groq, gpt-oss)',
+      'MCP',
+      { es: 'Salida estructurada (JSON Schema)', en: 'Structured output (JSON Schema)' },
+      { es: 'Evaluación de LLM', en: 'LLM evaluation' },
+      { es: 'Defensa contra inyección de instrucciones', en: 'Prompt-injection guardrails' },
+      { es: 'Sistemas de recomendación', en: 'Recommender systems' },
+      'TF-IDF',
       'scikit-learn',
       'NLTK',
-      'TF-IDF',
-      { es: 'Similitud coseno', en: 'Cosine similarity' },
-      { es: 'Sistemas de recomendación', en: 'Recommender systems' },
+      'pandas',
+      'NumPy',
     ],
   },
   {

@@ -26,10 +26,10 @@ export const t = {
     about: {
       title: 'Sobre mí',
       secondary:
-        'Me interesa construir sistemas bien pensados desde el diseño, seguros y respaldados por pruebas. Aprendo rápido, me importa la calidad del código y disfruto trabajar en equipo con criterio técnico. Ahora estoy profundizando en el análisis de datos.',
+        'Me interesa construir sistemas bien pensados desde el diseño, seguros y respaldados por pruebas. Aprendo rápido, me importa la calidad del código y disfruto trabajar en equipo con criterio técnico. Ahora me enfoco en llevar modelos de lenguaje a productos reales, midiendo cómo se comportan antes de ponerlos en producción.',
       education: 'Formación',
       nowLabel: 'Ahora',
-      now: 'Aprendiendo análisis de datos con pandas y scikit-learn.',
+      now: 'Integrando IA en FindMyWorker: un asistente con LLM (gpt-oss en Groq) que responde en un esquema JSON estricto, evaluado con conjuntos de prueba en CI, con un filtro contra la inyección de instrucciones y un panel de calidad en producción, y un servidor MCP para que asistentes como Claude busquen trabajadores y pidan servicios.',
     },
     caseStudy: { title: 'Caso destacado' },
     experience: { title: 'Experiencia' },
@@ -92,10 +92,10 @@ export const t = {
     about: {
       title: 'About',
       secondary:
-        'I care about building systems that are well designed, secure and backed by tests. I learn quickly, code quality matters to me, and I enjoy working in a team with technical judgment. I am now going deeper into data analysis.',
+        'I care about building systems that are well designed, secure and backed by tests. I learn quickly, code quality matters to me, and I enjoy working in a team with technical judgment. I am now focused on bringing language models into real products, measuring how they behave before they reach production.',
       education: 'Education',
       nowLabel: 'Now',
-      now: 'Learning data analysis with pandas and scikit-learn.',
+      now: 'Building AI features in FindMyWorker: an LLM assistant (gpt-oss on Groq) that answers in a strict JSON schema, evaluated against test sets in CI, with a prompt-injection filter and a production quality panel, plus an MCP server that lets assistants like Claude search workers and request services.',
     },
     caseStudy: { title: 'Case study' },
     experience: { title: 'Experience' },
