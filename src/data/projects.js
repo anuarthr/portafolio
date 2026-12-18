@@ -134,26 +134,6 @@ export const projects = [
       'Full stack management system for a psychology clinic. REST API with Spring Boot 3.3, Spring Security + JWT, and PostgreSQL. SPA in React + TypeScript with differentiated roles (Administrator, Psychologist, Patient), appointment scheduling, billing, and clinical history.',
     images: [
       {
-        src: '/Projects/SafeHaven/Login',
-        alt: 'Pantalla de inicio de sesión de SafeHaven con un personaje animado de médico y el formulario de correo y contraseña',
-        alt_en: 'SafeHaven sign-in screen with an animated doctor character and the email and password form',
-      },
-      {
-        src: '/Projects/SafeHaven/AdminDashboard',
-        alt: 'Panel del psicólogo con accesos a su agenda de citas, sus pacientes y su perfil profesional',
-        alt_en: 'Psychologist panel with shortcuts to their appointment schedule, their patients and their professional profile',
-      },
-      {
-        src: '/Projects/SafeHaven/DashboardPsicologo',
-        alt: 'Panel de gestión del administrador con accesos a pacientes, psicólogos, citas y consultorios',
-        alt_en: 'Admin management panel with shortcuts to patients, psychologists, appointments and consulting rooms',
-      },
-      {
-        src: '/Projects/SafeHaven/DashboardPaciente',
-        alt: 'Panel del paciente con accesos a sus citas, al directorio de psicólogos y a su perfil',
-        alt_en: 'Patient panel with shortcuts to their appointments, the psychologist directory and their profile',
-      },
-      {
         src: '/Projects/SafeHaven/Citas',
         alt: 'Tabla de citas con motivo, tipo presencial o virtual, estado, fecha, hora, duración, paciente, psicólogo y consultorio',
         alt_en: 'Appointments table with reason, in-person or virtual type, status, date, time, duration, patient, psychologist and consulting room',
@@ -162,26 +142,6 @@ export const projects = [
         src: '/Projects/SafeHaven/CreacionCita',
         alt: 'Formulario «Nueva cita» con motivo, duración, tipo de cita, fecha, hora, paciente, psicólogo y consultorio',
         alt_en: '"Nueva cita" form with reason, duration, appointment type, date, time, patient, psychologist and consulting room',
-      },
-      {
-        src: '/Projects/SafeHaven/Pacientes',
-        alt: 'Tabla de pacientes con nombre, correo, teléfono, aseguradora y estado de salud, con botones para editar y eliminar',
-        alt_en: 'Patients table with name, email, phone, insurer and health status, with edit and delete buttons',
-      },
-      {
-        src: '/Projects/SafeHaven/Psicologos',
-        alt: 'Directorio de psicólogos con especialidad, años de experiencia y horario de atención',
-        alt_en: 'Psychologist directory with specialty, years of experience and office hours',
-      },
-      {
-        src: '/Projects/SafeHaven/PerfilPaciente',
-        alt: 'Perfil de un paciente con el formulario para editar sus datos personales, su aseguradora y su estado de salud',
-        alt_en: 'Patient profile with the form to edit personal details, insurer and health status',
-      },
-      {
-        src: '/Projects/SafeHaven/CursosSaludMental',
-        alt: 'Catálogo de cursos de salud mental con la duración, los cupos y el nivel de cada curso',
-        alt_en: 'Mental health course catalog showing the duration, seats and level of each course',
       },
       {
         src: '/Projects/SafeHaven/Contacto',
@@ -235,20 +195,6 @@ export const projects = [
     images: [],
     tags: ['Kotlin', 'Android Studio', 'Google ML Kit', 'TTS', 'MVVM'],
     github: 'https://github.com/anuarthr/SenseAble',
-    githubFrontend: '',
-    demo: '',
-    featured: false,
-  },
-  {
-    title: 'Pokémon Team: DevOps & Full-Stack',
-    title_en: 'Pokémon Team: DevOps & Full-Stack',
-    description:
-      'Proyecto colaborativo de consumo de APIs bajo metodologías ágiles. Gestioné ramas, pull requests y code reviews con Azure DevOps. Implementé consumo de datos externos y manejo de estado en React.',
-    description_en:
-      'Collaborative API consumption project under agile methodologies. Managed branches, pull requests, and code reviews with Azure DevOps. Implemented external data consumption and state management in React.',
-    images: [],
-    tags: ['React', 'Azure DevOps', 'REST APIs', 'Git'],
-    github: '',
     githubFrontend: '',
     demo: '',
     featured: false,
