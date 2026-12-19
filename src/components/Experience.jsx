@@ -16,7 +16,12 @@ function ExperienceItem({ exp }) {
   return (
     <article className="grid gap-4 border-t border-rule pt-6 first:border-t-0 first:pt-0 sm:grid-cols-[13rem_1fr] sm:gap-8">
       <div className="font-mono text-sm text-muted">
-        <p className="whitespace-nowrap">{period}</p>
+        {/* Un periodo por línea: varios periodos en una sola no caben en la columna y pisan el cargo. */}
+        {period.split(' · ').map((p) => (
+          <p key={p} className="whitespace-nowrap">
+            {p}
+          </p>
+        ))}
         <p className="mt-1">{location}</p>
       </div>
 
