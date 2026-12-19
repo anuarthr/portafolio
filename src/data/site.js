@@ -1,9 +1,9 @@
 export const site = {
   name: 'Anuarth Rincón',
-  // productionMonths: Quéjate, mar. 2026 – oct. 2026 (ambos meses incluidos).
+  // productionMonths: Quéjate, jun.–ago. 2025 (3) y mar.–oct. 2026 (8), meses incluidos.
   // production: Quéjate (app en Google Play) y FindMyWorker (demo pública).
   // El número de proyectos se calcula a partir de projects.js.
-  stats: { productionMonths: '8', production: '2' },
+  stats: { productionMonths: '11', production: '2' },
   email: 'anuarthrincongonzalez@gmail.com',
   github: 'https://github.com/anuarthr',
   linkedin: 'https://www.linkedin.com/in/anuarthrincong/',
