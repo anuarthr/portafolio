@@ -150,6 +150,7 @@ function ProjectLinks({ project, tr }) {
   return (
     <div className="flex flex-wrap gap-x-6 gap-y-2">
       {project.demo && <ExtLink href={project.demo}>{tr.viewDemo}</ExtLink>}
+      {project.docs && <ExtLink href={project.docs}>{tr.viewDocs}</ExtLink>}
       {project.github && (
         <ExtLink href={project.github}>{project.githubFrontend ? tr.backend : tr.viewCode}</ExtLink>
       )}

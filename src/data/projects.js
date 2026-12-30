@@ -2,6 +2,7 @@
 // featured: false → grid compacto de académicos/colaborativos
 // images: { src, alt, alt_en }. 'src' es la ruta sin sufijo: se sirven src-640.webp y src-1280.webp
 // (ver ProjectImage en components/Projects.jsx).
+// docs: enlace a la documentación publicada (opcional).
 
 export const projects = [
   {
@@ -77,6 +78,44 @@ export const projects = [
     github: 'https://github.com/anuarthr/FindMyWorkerBackend',
     githubFrontend: 'https://github.com/anuarthr/FindMyWorkerFrontend',
     demo: 'https://find-my-worker-frontend.vercel.app',
+    featured: true,
+  },
+  {
+    title: 'Quejas Ambientales de la CAR: Pipeline de Datos',
+    title_en: 'CAR Environmental Complaints: Data Pipeline',
+    // Cifras leídas el 2026-12-30 en car-environmental-complaints (main 2fd6801), README.md y docs/findings.md.
+    // Salen de la versión que la CAR publicó el 2026-11-10, la vigente ese día en datos.gov.co, donde se
+    // comprobaron las 75 240 quejas y el 84,1 % «en términos». El 41 % es la lectura estricta del plazo
+    // legal: sería el 52 % si todos los plazos se hubieran duplicado.
+    // Pruebas de dbt: 95 de datos y 19 unitarias en la ejecución programada del 2026-12-28 (52390673303).
+    // El tablero de Looker Studio aún no está publicado: por eso no se menciona.
+    description:
+      'Proyecto propio, en curso, con datos abiertos: un pipeline sobre 75 240 quejas ambientales presentadas ante la CAR de Cundinamarca entre 2009 y 2025. Cada semana, GitHub Actions busca una versión nueva en datos.gov.co y, si la hay, la carga en BigQuery con Python y dlt. Luego dbt la transforma en un modelo en estrella documentado, con más de 100 pruebas. El hallazgo principal: la CAR marca a tiempo el 84 % de sus respuestas, pero solo el 41 % llegó dentro del plazo legal general, de 15 días hábiles (30 durante la pandemia).',
+    description_en:
+      'Personal project, in progress, on open data: a pipeline over 75,240 environmental complaints filed with CAR, the regional environmental authority of Cundinamarca, Colombia, between 2009 and 2025. Every week, GitHub Actions looks for a new release on datos.gov.co and, if there is one, loads it into BigQuery with Python and dlt. dbt then turns it into a documented star schema with more than 100 tests. The main finding: CAR labels 84% of its answers as on time, but only 41% came within the general legal term of 15 business days (30 during the pandemic).',
+    // Capturas del 2026-12-30: la documentación de dbt publicada en GitHub Pages y docs/findings.md en GitHub.
+    images: [
+      {
+        src: '/Projects/QuejasCAR/Linaje',
+        alt: 'Grafo de dbt con el recorrido de los datos: de las fuentes de la CAR y el DANE a la tabla de quejas y a los resúmenes por mes y por municipio',
+        alt_en: 'dbt lineage graph: the data goes from the CAR and DANE sources to the complaints table and to the summaries by month and by municipality',
+      },
+      {
+        src: '/Projects/QuejasCAR/Hallazgos',
+        alt: 'Tabla de tiempos de respuesta por semestre, de 2009 a 2025: quejas, mediana, p90, media, porcentaje a tiempo según la CAR y porcentaje dentro del plazo legal, con las conclusiones debajo',
+        alt_en: 'Table of answer times by half-year, from 2009 to 2025: complaints, median, p90, mean, share on time by the CAR label and share within the legal term, with the conclusions below',
+      },
+      {
+        src: '/Projects/QuejasCAR/TablaHechos',
+        alt: 'Documentación de la tabla fct_complaints: 75 240 filas, una por queja, con su descripción y la lista de modelos del proyecto',
+        alt_en: 'Documentation of the fct_complaints table: 75,240 rows, one per complaint, with its description and the list of models in the project',
+      },
+    ],
+    tags: ['Python', 'SQL', 'BigQuery', 'dbt', 'dlt', 'GitHub Actions', 'pytest'],
+    github: 'https://github.com/anuarthr/car-environmental-complaints',
+    githubFrontend: '',
+    demo: '',
+    docs: 'https://anuarthr.github.io/car-environmental-complaints/',
     featured: true,
   },
   {
