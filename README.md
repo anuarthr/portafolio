@@ -1,6 +1,6 @@
 # Portafolio Personal · Anuarth Rincón
 
-Portafolio personal desarrollado como SPA en **React 18 + Vite + Tailwind CSS**, con animaciones en **Framer Motion**, soporte bilingüe ES/EN y despliegue en Vercel.
+Portafolio personal desarrollado como SPA en **React 18 + Vite + Tailwind CSS**, con soporte bilingüe ES/EN y despliegue en Vercel.
 
 🌐 **[anuarthr.vercel.app](https://anuarthr.vercel.app)**
 
@@ -8,7 +8,6 @@ Portafolio personal desarrollado como SPA en **React 18 + Vite + Tailwind CSS**,
 
 - React 18 + Vite 5
 - Tailwind CSS 3
-- Framer Motion
 - Formspree (formulario de contacto)
 - react-icons
 
