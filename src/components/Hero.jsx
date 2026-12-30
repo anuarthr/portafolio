@@ -11,7 +11,7 @@ export default function Hero() {
 
   const stats = [
     { value: site.stats.productionMonths, label: tr.stats.months },
-    { value: site.stats.production, label: tr.stats.production },
+    { value: site.stats.published, label: tr.stats.published },
     { value: String(projects.length), label: tr.stats.projects },
   ]
 
