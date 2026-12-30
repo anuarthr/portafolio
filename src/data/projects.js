@@ -81,7 +81,7 @@ export const projects = [
     featured: true,
   },
   {
-    title: 'Quejas Ambientales de la CAR: Pipeline de Datos',
+    title: 'CAR Environmental Complaints: Pipeline de Datos',
     title_en: 'CAR Environmental Complaints: Data Pipeline',
     // Cifras leídas el 2026-12-30 en car-environmental-complaints (main 2fd6801), README.md y docs/findings.md.
     // Salen de la versión que la CAR publicó el 2026-11-10, la vigente ese día en datos.gov.co, donde se
