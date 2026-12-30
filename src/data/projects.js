@@ -7,17 +7,26 @@ export const projects = [
   {
     title: 'FindMyWorker: Marketplace de Servicios',
     title_en: 'FindMyWorker: Services Marketplace',
-    // Cifras de FindMyWorkerBackend/docs (master 7c1aa60):
-    // búsqueda, RECOMMENDATION_ARCHITECTURE.md §4.4, medida el 2026-12-07 (híbrido, top_n=10);
-    // asistente, PROBLEM_INTAKE.md: prompt v3 con gpt-oss-20b, test (26), medido el 2026-12-15;
-    // de punta a punta (tfidf, 59 descripciones) y ataques del filtro, medidos el 2026-12-14 y el 2026-12-16.
+    // Cifras leídas el 2026-12-30 en FindMyWorkerBackend (master 9943232), README.md y docs/:
+    // agente, HIRING_AGENT.md: versión a3 en los 8 escenarios reservados, el 2026-12-21 (las reglas, 5 ese día y 6 con el código de hoy);
+    // oficio y ataques, PROBLEM_INTAKE.md: gpt-oss-20b, el 2026-12-15 y el 2026-12-16;
+    // búsqueda, RECOMMENDATION_ARCHITECTURE.md: sin resultados, del 18 % al 0 % (§6.3, medida del 2026-12-04); NDCG@5 en 40 consultas
+    // de prueba, 0,755 solo con TF-IDF y 0,861 con el híbrido (tabla de «¿Por qué TF-IDF y no Embeddings?», medidos el 2026-12-21 y el 2026-12-22).
+    // Las personas de la demo son inventadas y el pago es simulado.
     description:
-      'Marketplace publicado que conecta clientes con trabajadores de oficios del hogar en Santa Marta. Búsqueda en lenguaje natural con TF-IDF, PostGIS y corrección ortográfica: las búsquedas sin resultados bajaron del 18 % al 0 % y el NDCG@5 pasó de 0,48 a 0,76. «Cuéntame qué pasa», un asistente con un modelo de lenguaje (gpt-oss en Groq), convierte la descripción del problema en una búsqueda: en el conjunto de prueba acertó el 100 % de los oficios y el 96 % de las urgencias, y subió el NDCG@5 de los trabajadores que ve el cliente de 0,57 a 0,80. Un filtro quita los datos personales y las instrucciones escondidas antes de llamar al modelo: ninguno de los 21 ataques de prueba consiguió lo que pedía. Además, chat en tiempo real con WebSockets, pago en garantía, un panel de calidad de la IA para administradores y un servidor MCP.',
+      'Proyecto propio con demo pública: un marketplace para encontrar trabajadores de oficios del hogar en Santa Marta. Un agente con un modelo de lenguaje busca trabajadores, lee sus reseñas y propone hasta tres, sin poder contratar ni pagar: completó 7 de 8 escenarios que no se usaron para ajustarlo (las reglas sin modelo, 6). La ayuda contesta con fuentes citadas (RAG) y «Cuéntame qué pasa» convierte la descripción del problema en una búsqueda: acertó el oficio en 23 de 23 pruebas, y ninguno de 21 ataques de inyección de instrucciones consiguió lo que pedía. Las búsquedas sin resultados bajaron del 18 % al 0 % y, al ordenar también por oficio y calificación, la calidad del orden (NDCG@5) subió de 0,76 a 0,86. Además: pasarela de modelos con cuotas, servidor MCP, trazas con OpenTelemetry, evaluaciones en la CI y chat en tiempo real.',
     description_en:
-      'Live marketplace connecting clients with home service workers in Santa Marta, Colombia. Natural-language search with TF-IDF, PostGIS and spelling correction: searches with no results dropped from 18% to 0% and NDCG@5 rose from 0.48 to 0.76. "Cuéntame qué pasa", an LLM assistant (gpt-oss on Groq), turns a description of the problem into a search: on the test set it got 100% of the trades and 96% of the urgencies right, and raised the NDCG@5 of the workers the client sees from 0.57 to 0.80. A filter strips personal data and hidden instructions before the model is called: none of the 21 test attacks got what it asked for. Also real-time WebSocket chat, escrow payments, an AI quality panel for admins and an MCP server.',
+      'Personal project with a public demo: a marketplace to find home service workers in Santa Marta, Colombia. An agent built on a language model searches workers, reads their reviews and proposes up to three, and cannot hire or pay: it completed 7 of 8 scenarios that were not used to tune it (rules without a model, 6). The help section answers with cited sources (RAG), and "Tell me what\'s wrong" turns a description of the problem into a search: it got the trade right in 23 of 23 test cases, and none of 21 prompt-injection attacks got what it asked for. Searches with no results dropped from 18% to 0%, and ranking by trade and rating as well as text raised ranking quality (NDCG@5) from 0.76 to 0.86. Also a model gateway with quotas, an MCP server, OpenTelemetry traces, evaluations in CI and real-time chat.',
     // Capturas del 2026-12-18, con master (frontend 8b01100, backend 7c1aa60; el perfil, con backend 76e9091)
     // en local, los datos de seed_demo y el modelo en modo simulado (respuestas grabadas, sin red).
+    // AsistenteContratar es docs/images/agent.es.png del backend (master 9943232): copia local con personas
+    // inventadas, que repite lo que contestó gpt-oss-20b el 2026-12-22.
     images: [
+      {
+        src: '/Projects/FindMyWorker/AsistenteContratar',
+        alt: 'Asistente para contratar: alguien pide un plomero puntual y el agente propone a tres, cada uno con su calificación, su tarifa por hora y lo que encontró en las reseñas sobre su puntualidad',
+        alt_en: 'Hiring assistant: someone asks for a punctual plumber and the agent proposes three, each with a rating, an hourly rate and what it found in the reviews about their punctuality',
+      },
       {
         src: '/Projects/FindMyWorker/Inicio',
         alt: 'Página de inicio de FindMyWorker: «Gente de oficio en Santa Marta, con tarifa y reseñas a la vista», con los botones para buscar trabajador u ofrecer un oficio',
@@ -64,7 +73,7 @@ export const projects = [
         alt_en: '"Calidad de la IA" (AI quality) admin panel: who answered each interpretation (the model, the cache, the rules or the filter), latency, and the personal data and sentences removed before calling the model',
       },
     ],
-    tags: ['Python', 'Django', 'PostGIS', 'Redis', 'WebSockets', 'scikit-learn', 'LLM (Groq)', 'MCP', 'React'],
+    tags: ['Python', 'Django', 'PostGIS', 'pgvector', 'Redis', 'WebSockets', 'scikit-learn', 'LLM (Groq)', 'RAG', 'MCP', 'OpenTelemetry', 'React'],
     github: 'https://github.com/anuarthr/FindMyWorkerBackend',
     githubFrontend: 'https://github.com/anuarthr/FindMyWorkerFrontend',
     demo: 'https://find-my-worker-frontend.vercel.app',
@@ -74,9 +83,9 @@ export const projects = [
     title: 'AeroMagdalena: Aerolínea Regional',
     title_en: 'AeroMagdalena: Regional Airline',
     description:
-      'Sistema full stack para una aerolínea regional colombiana. API REST en Spring Boot 3.3 con JWT, autorización por roles, documentación OpenAPI y Docker. SPA en React + TypeScript con arquitectura por dominio, caché con TanStack Query, panel admin y flujo completo de reserva de vuelos.',
+      'Sistema full stack para una aerolínea regional colombiana. API REST en Spring Boot 3.3 con JWT, autorización por roles, documentación OpenAPI y Docker. SPA en React + TypeScript con arquitectura por dominio, caché con TanStack Query, panel admin y flujo completo de reserva de vuelos. Empezó como proyecto en equipo en 2024; la versión 2, de 2026, la hice por mi cuenta.',
     description_en:
-      'Full stack system for a Colombian regional airline. REST API in Spring Boot 3.3 with JWT, role-based authorization, OpenAPI documentation, and Docker. SPA in React + TypeScript with domain-driven architecture, TanStack Query caching, admin panel, and complete flight booking flow.',
+      'Full stack system for a Colombian regional airline. REST API in Spring Boot 3.3 with JWT, role-based authorization, OpenAPI documentation, and Docker. SPA in React + TypeScript with domain-driven architecture, TanStack Query caching, admin panel, and complete flight booking flow. It began as a team project in 2024; I built version 2 on my own in 2026.',
     images: [
       {
         src: '/Projects/AeroMagdalena/HomePage',
@@ -129,9 +138,9 @@ export const projects = [
     title: 'SafeHaven: Clínica de Psicología',
     title_en: 'SafeHaven: Psychology Clinic',
     description:
-      'Sistema full stack de gestión para una clínica de psicología. API REST con Spring Boot 3.3, Spring Security + JWT y PostgreSQL. SPA en React + TypeScript con roles diferenciados (Administrador, Psicólogo, Paciente), agenda de citas, facturación e historial clínico.',
+      'Sistema full stack de gestión para una clínica de psicología. API REST con Spring Boot 3.3, Spring Security + JWT y PostgreSQL. SPA en React + TypeScript con roles diferenciados (Administrador, Psicólogo, Paciente), agenda de citas, facturación e historial clínico. Empezó como proyecto en equipo en 2024; la versión 2, de 2026, la hice por mi cuenta.',
     description_en:
-      'Full stack management system for a psychology clinic. REST API with Spring Boot 3.3, Spring Security + JWT, and PostgreSQL. SPA in React + TypeScript with differentiated roles (Administrator, Psychologist, Patient), appointment scheduling, billing, and clinical history.',
+      'Full stack management system for a psychology clinic. REST API with Spring Boot 3.3, Spring Security + JWT, and PostgreSQL. SPA in React + TypeScript with differentiated roles (Administrator, Psychologist, Patient), appointment scheduling, billing, and clinical history. It began as a team project in 2024; I built version 2 on my own in 2026.',
     images: [
       {
         src: '/Projects/SafeHaven/Citas',
@@ -189,9 +198,9 @@ export const projects = [
     title: 'SenseAble: Accesibilidad Visual',
     title_en: 'SenseAble: Visual Accessibility',
     description:
-      'App Android de accesibilidad que convierte texto de imágenes a audio para personas con discapacidad visual. Arquitectura Clean/MVVM con Kotlin, OCR automático con Google ML Kit (cámara) y narración por Text-to-Speech.',
+      'Proyecto en equipo: app Android de accesibilidad que convierte texto de imágenes a audio para personas con discapacidad visual. Arquitectura Clean/MVVM con Kotlin, OCR automático con Google ML Kit (cámara) y narración por Text-to-Speech.',
     description_en:
-      'Android accessibility app converting text from images to audio for visually impaired users. Clean/MVVM architecture in Kotlin, automatic OCR via Google ML Kit (camera), and Text-to-Speech narration.',
+      'Team project: an Android accessibility app that converts text from images to audio for visually impaired users. Clean/MVVM architecture in Kotlin, automatic OCR via Google ML Kit (camera), and Text-to-Speech narration.',
     images: [],
     tags: ['Kotlin', 'Android Studio', 'Google ML Kit', 'TTS', 'MVVM'],
     github: 'https://github.com/anuarthr/SenseAble',
